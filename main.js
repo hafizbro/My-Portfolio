@@ -150,7 +150,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const href = this.getAttribute('href');
+            // Guard plain "#" links (e.g. roadmap button): querySelector('#') throws
+            const target = href && href.length > 1 ? document.querySelector(href) : null;
             if (target) {
                 target.scrollIntoView({
                     behavior: 'smooth',
@@ -190,7 +192,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // 10. PROJECT MODAL LOGIC
     // =============================================
     const modal = document.getElementById('project-modal');
-    const closeModal = document.querySelector('.close-modal');
+    // Scope to the project modal: the roadmap modal's close button comes first in the DOM
+    const closeModal = modal ? modal.querySelector('.close-modal') : null;
     const viewBtns = document.querySelectorAll('.view-project-btn');
 
     // Project Data Object
@@ -299,7 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Image
         const imgContainer = modal.querySelector('.modal-image-container');
-        imgContainer.innerHTML = `<img src="${data.image}" alt="${data.title}">`;
+        imgContainer.innerHTML = `<img src="${data.image}" alt="${data.title}" loading="lazy">`;
 
         // Tech Pills
         const techContainer = modal.querySelector('.modal-tech-stack');
@@ -309,12 +312,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const liveBtn = document.getElementById('modal-live-link');
         const codeBtn = document.getElementById('modal-code-link');
 
-        if (liveBtn) liveBtn.href = data.liveLink;
-        if (codeBtn) codeBtn.href = data.codeLink;
+        if (liveBtn) {
+            liveBtn.href = data.liveLink;
+            liveBtn.style.display = data.liveLink && data.liveLink !== '#' ? '' : 'none';
+        }
+        if (codeBtn) {
+            codeBtn.href = data.codeLink;
+            codeBtn.style.display = data.codeLink && data.codeLink !== '#' ? '' : 'none';
+        }
 
         // Show Modal
         modal.classList.add('active');
         document.body.style.overflow = 'hidden'; // Lock Request
+        closeModal?.focus();
     }
 
     function closeModalFunc() {
@@ -341,6 +351,11 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.addEventListener('click', (e) => {
             if (e.target === modal) closeModalFunc();
         });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) closeModalFunc();
+        });
     }
 
     // Connect 'View Live Site' on TapFlow card to also open modal? 
@@ -359,6 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
         menuToggle.addEventListener('click', () => {
             menuToggle.classList.toggle('active');
             navLinks.classList.toggle('active');
+            menuToggle.setAttribute('aria-expanded', navLinks.classList.contains('active'));
             document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
         });
 
@@ -366,6 +382,7 @@ document.addEventListener('DOMContentLoaded', () => {
             item.addEventListener('click', () => {
                 menuToggle.classList.remove('active');
                 navLinks.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
                 document.body.style.overflow = '';
             });
         });
@@ -412,6 +429,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.target === roadmapModal) {
                 closeRoadmapModal();
             }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && roadmapModal.classList.contains('active')) closeRoadmapModal();
         });
     }
 

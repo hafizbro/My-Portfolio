@@ -51,7 +51,7 @@
             </div>
         </div>
 
-        <div class="nav-links">
+        <div class="nav-links" id="nav-links">
             <a href="#about">Story</a>
             <a href="#journey">Journey</a>
             <a href="#services">Services</a>
@@ -59,7 +59,7 @@
             <a href="#contact">Contact</a>
         </div>
 
-        <button class="menu-toggle" aria-label="Toggle Menu">
+        <button class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-links">
             <span></span>
             <span></span>
             <span></span>
@@ -303,7 +303,7 @@
                         </div>
                     </div>
                     <div class="featured-action">
-                        <a href="https://tapflowsolutions.netlify.app" target="_blank" class="btn-main featured-btn">
+                        <a href="https://tapflowsolutions.netlify.app" target="_blank" rel="noopener" class="btn-main featured-btn">
                             View Live Site <i class="fas fa-external-link-alt"></i>
                         </a>
                     </div>
@@ -327,7 +327,7 @@
                         </div>
                     </div>
                     <div class="featured-action">
-                        <a href="https://networxagency.netlify.app/" target="_blank" class="btn-main featured-btn">
+                        <a href="https://networxagency.netlify.app/" target="_blank" rel="noopener" class="btn-main featured-btn">
                             View Live Site <i class="fas fa-external-link-alt"></i>
                         </a>
                     </div>
@@ -430,7 +430,7 @@
                 <p style="color: var(--text-muted); margin-bottom: 30px; max-width: 80%;">
                     Skip the email and connect with me directly on WhatsApp for a faster response.
                 </p>
-                <a href="https://wa.me/8801325886050" target="_blank" class="btn-whatsapp"
+                <a href="https://wa.me/8801325886050" target="_blank" rel="noopener" class="btn-whatsapp"
                     style="width: auto; min-width: 250px;">
                     <i class="fab fa-whatsapp"></i> Chat on WhatsApp
                 </a>
@@ -443,7 +443,7 @@
         <div class="container">
             <div class="footer-grid fade-up">
                 <div>
-                    <a href="#" class="footer-logo">
+                    <a href="#hero" class="footer-logo">
                         <img src="images/profile.png" alt="Hafiz">
                         <span>HAFIZ.</span>
                     </a>
@@ -451,13 +451,13 @@
                         Hybrid Engineer. Entrepreneur. Lifelong Learner.
                     </p>
                     <div class="social-bar">
-                        <a href="https://linkedin.com/in/thehafiz" target="_blank"><i
+                        <a href="https://linkedin.com/in/thehafiz" target="_blank" rel="noopener" aria-label="LinkedIn"><i
                                 class="fab fa-linkedin-in"></i></a>
-                        <a href="https://x.com/HafizAhmed03" target="_blank"><i class="fab fa-x-twitter"></i></a>
-                        <a href="https://github.com/hafizbro" target="_blank"><i class="fab fa-github"></i></a>
-                        <a href="https://www.facebook.com/hafizahmed.03/" target="_blank"><i
+                        <a href="https://x.com/HafizAhmed03" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://github.com/hafizbro" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.facebook.com/hafizahmed.03/" target="_blank" rel="noopener" aria-label="Facebook"><i
                                 class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/ahmed.in.frame/" target="_blank"><i
+                        <a href="https://www.instagram.com/ahmed.in.frame/" target="_blank" rel="noopener" aria-label="Instagram"><i
                                 class="fab fa-instagram"></i></a>
                     </div>
                 </div>
@@ -477,8 +477,8 @@
                     <ul>
                         <li><a href="mailto:hafizandusaid@gmail.com">Email Me</a></li>
                         <li><a href="tel:+8801325886050">Call Me</a></li>
-                        <li><a href="https://linkedin.com/in/thehafiz" target="_blank">LinkedIn</a></li>
-                        <li><a href="https://github.com/hafizbro" target="_blank">GitHub</a></li>
+                        <li><a href="https://linkedin.com/in/thehafiz" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://github.com/hafizbro" target="_blank" rel="noopener">GitHub</a></li>
                     </ul>
                 </div>
             </div>
@@ -496,7 +496,7 @@
     <!-- Roadmap Modal -->
     <div id="roadmap-modal" class="modal-overlay">
         <div class="modal-content roadmap-content">
-            <button class="close-modal" id="close-roadmap">&times;</button>
+            <button class="close-modal" id="close-roadmap" aria-label="Close roadmap">&times;</button>
             <div class="modal-body">
                 <h2 class="section-title text-center" style="margin-bottom: 40px; color: #ffd700;">Vision 2029 Roadmap
                 </h2>
@@ -545,7 +545,7 @@
     <!-- Project Modal -->
     <div id="project-modal" class="modal-overlay">
         <div class="modal-content">
-            <button class="close-modal">&times;</button>
+            <button class="close-modal" aria-label="Close project details">&times;</button>
             <div class="modal-body">
                 <span class="modal-tag">Featured Project</span>
                 <h2 class="modal-title">Project Title</h2>
@@ -556,6 +556,13 @@
                 <p class="modal-desc">Project description goes here...</p>
                 <div class="modal-tech-stack">
                     <!-- Tech pills injected here -->
+                </div>
+
+                <div class="modal-links">
+                    <a id="modal-live-link" href="#" target="_blank" rel="noopener" class="btn-main"
+                        style="display: none;">Visit Live <i class="fas fa-external-link-alt"></i></a>
+                    <a id="modal-code-link" href="#" target="_blank" rel="noopener" class="btn-outline"
+                        style="display: none;"><i class="fab fa-github"></i> View Code</a>
                 </div>
 
             </div>
